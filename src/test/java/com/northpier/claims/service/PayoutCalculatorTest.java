@@ -40,13 +40,6 @@ class PayoutCalculatorTest {
   }
 
   @Test
-  void appliesPercentDeductibleForWindLoss() {
-    Claim claim = claim(LossType.WIND, "20000");
-
-    assertEquals(new BigDecimal("19600.00"), calculator.calculate(claim, policy));
-  }
-
-  @Test
   void paysZeroWhenLossIsBelowDeductible() {
     Claim claim = claim(LossType.WATER, "800");
 
@@ -58,6 +51,13 @@ class PayoutCalculatorTest {
     Claim claim = claim(LossType.WATER, "1000");
 
     assertEquals(new BigDecimal("0.00"), calculator.calculate(claim, policy));
+  }
+
+  @Test
+  void appliesPercentDeductibleForWindLoss() {
+    Claim claim = claim(LossType.WIND, "20000");
+
+    assertEquals(new BigDecimal("19600.00"), calculator.calculate(claim, policy));
   }
 
   private Claim claim(LossType lossType, String lossAmount) {
