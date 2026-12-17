@@ -53,6 +53,13 @@ class PayoutCalculatorTest {
     assertEquals(new BigDecimal("0.00"), calculator.calculate(claim, policy));
   }
 
+  @Test
+  void paysZeroWhenLossEqualsDeductible() {
+    Claim claim = claim(LossType.WATER, "1000");
+
+    assertEquals(new BigDecimal("0.00"), calculator.calculate(claim, policy));
+  }
+
   private Claim claim(LossType lossType, String lossAmount) {
     return new Claim(
         "CLM-000001",
